@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tara Restaurant — Amalapuram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ── Matches the menu code palette exactly ── */
+    :root {
+      --orange: #ff6b35;
+      --orange-dark: #e85520;
+      --orange-light: #ff8e53;
+      --bg: #f5f7fa;
+      --bg-alt: #c3cfe2;
+      --white: #ffffff;
+      --charcoal: #333333;
+      --muted: #666666;
+      --shadow: 0 5px 15px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+      min-height: 100vh;
+      color: var(--charcoal);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: linear-gradient(to right, var(--orange), var(--orange-light));
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; text-decoration: underline; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; }
+    .mobile-menu {
+      display: none; position: fixed;
+      top: 60px; left: 0; right: 0;
+      background: var(--orange-dark);
+      padding: 20px 28px; z-index: 999;
+      flex-direction: column; gap: 16px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.9); text-decoration: none;
+      font-size: 1rem; text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px;
+    }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--orange-dark) 0%, var(--orange) 50%, var(--orange-light) 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    #home::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.07) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%);
+    }
+    .hero-ornament {
+      font-size: 0.85rem; letter-spacing: 0.4em;
+      color: rgba(255,255,255,0.8); text-transform: uppercase; margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(5rem, 15vw, 11rem);
+      font-weight: 700; color: #fff;
+      line-height: 0.9; letter-spacing: 0.06em; margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-style: italic; color: rgba(255,255,255,0.75);
+      margin-top: 20px; margin-bottom: 48px; letter-spacing: 0.05em;
+    }
+    .hero-cta { display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: #fff; color: var(--orange);
+      padding: 14px 36px; border-radius: 25px;
+      text-decoration: none; font-size: 0.85rem;
+      font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.7); color: #fff;
+      padding: 14px 36px; border-radius: 25px;
+      text-decoration: none; font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.6); font-size: 1.3rem;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 88px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600; color: var(--charcoal); line-height: 1.1; margin-bottom: 20px;
+    }
+    .divider { width: 48px; height: 3px; background: var(--orange); margin-bottom: 32px; border-radius: 2px; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .about-text p {
+      color: var(--muted); line-height: 1.85;
+      margin-bottom: 18px; font-size: 1rem;
+    }
+    .about-visual {
+      background: linear-gradient(135deg, var(--orange-dark) 0%, var(--orange) 60%, var(--orange-light) 100%);
+      border-radius: 20px; padding: 52px 40px;
+      text-align: center; position: relative; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-visual::before {
+      content: ''; position: absolute; top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      border: 2px solid rgba(255,255,255,0.15); border-radius: 50%;
+    }
+    .about-visual::after {
+      content: ''; position: absolute; bottom: -40px; left: -20px;
+      width: 160px; height: 160px;
+      border: 2px solid rgba(255,255,255,0.08); border-radius: 50%;
+    }
+    .about-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; font-weight: 700; color: #fff; line-height: 1;
+    }
+    .about-since {
+      color: rgba(255,255,255,0.7); font-size: 0.78rem;
+      letter-spacing: 0.25em; text-transform: uppercase; margin-top: 8px;
+    }
+    .about-tagline {
+      color: rgba(255,255,255,0.9); font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-style: italic; margin-top: 20px; line-height: 1.6;
+    }
+    .about-badges { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255,107,53,0.08);
+      border: 1px solid rgba(255,107,53,0.3);
+      color: var(--orange); padding: 6px 14px;
+      border-radius: 100px; font-size: 0.78rem; letter-spacing: 0.06em;
+    }
+
+    /* ── TIMING ── */
+    #timing { background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%); }
+    .timing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .timing-card {
+      background: var(--white);
+      border-radius: 15px; padding: 22px 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .timing-card:hover { border-color: var(--orange); transform: translateY(-3px); }
+    .timing-day { font-weight: 500; color: var(--charcoal); font-size: 0.95rem; }
+    .timing-hours {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 600;
+      color: var(--orange); text-align: right;
+    }
+    .timing-note-box {
+      margin-top: 24px;
+      background: var(--white);
+      border-left: 4px solid var(--orange);
+      padding: 14px 20px; border-radius: 0 10px 10px 0;
+      box-shadow: var(--shadow);
+    }
+    .timing-note-box p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+    /* ── MENU ── */
+    #menu { background: var(--white); }
+    .menu-body {
+      background: var(--white); border-radius: 20px;
+      overflow: hidden; box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .menu-header-bar {
+      background: linear-gradient(to right, var(--orange), var(--orange-light));
+      padding: 20px 28px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .back-btn {
+      background: rgba(255,255,255,0.25);
+      border: 2px solid rgba(255,255,255,0.7);
+      color: #fff; padding: 7px 16px;
+      border-radius: 100px; cursor: pointer;
+      font-size: 0.82rem; font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      display: flex; align-items: center; gap: 7px;
+      transition: background 0.2s; flex-shrink: 0;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.4); }
+    .menu-cat-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; color: #fff;
+    }
+    #menu-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px; background: rgba(195,207,226,0.5);
+    }
+    .cat-card {
+      background: var(--white); padding: 28px 20px;
+      cursor: pointer; text-align: center;
+      transition: background 0.2s, transform 0.15s;
+      border: none; display: flex; flex-direction: column;
+      align-items: center; gap: 10px;
+    }
+    .cat-card:hover { background: #fff5f1; transform: translateY(-2px); border-color: var(--orange); }
+    .cat-icon { font-size: 2.2rem; }
+    .cat-name { font-size: 0.85rem; font-weight: 500; color: var(--charcoal); line-height: 1.3; }
+    #menu-items { display: none; }
+    #menu-items.active { display: block; }
+    .items-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px; background: rgba(195,207,226,0.4);
+    }
+    .item-row {
+      background: var(--white); padding: 18px 24px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 16px; transition: background 0.15s;
+    }
+    .item-row:hover { background: #fff5f1; }
+    .item-row-name { font-size: 0.92rem; color: var(--charcoal); line-height: 1.4; flex: 1; }
+    .item-row-price { font-size: 0.95rem; font-weight: 700; color: var(--orange); white-space: nowrap; }
+
+    /* ── ADDRESS ── */
+    #address { background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%); }
+    .address-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; max-width: 780px; }
+    .address-card {
+      background: var(--white);
+      padding: 36px 32px; border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      border-top: 4px solid var(--orange);
+    }
+    .address-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600;
+      color: var(--orange); margin-bottom: 20px;
+    }
+    .address-line { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+    .address-line i { color: var(--orange); margin-top: 3px; font-size: 0.9rem; flex-shrink: 0; }
+    .address-line p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    .address-line a { color: var(--orange); text-decoration: none; font-weight: 500; }
+    .address-line a:hover { text-decoration: underline; }
+
+    .directions-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 16px;
+      background: linear-gradient(to right, var(--orange), var(--orange-light));
+      color: #fff; padding: 12px 28px; border-radius: 25px;
+      text-decoration: none; font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(255,107,53,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .directions-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255,107,53,0.4); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--white); }
+    .contact-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px; margin-top: 12px;
+    }
+    .contact-card {
+      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+      border: 2px solid transparent;
+      padding: 32px 24px; border-radius: 15px;
+      text-align: center; transition: border-color 0.2s, transform 0.2s;
+      box-shadow: var(--shadow);
+    }
+    .contact-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+    .contact-card i { color: var(--orange); font-size: 1.6rem; margin-bottom: 14px; }
+    .contact-card h4 {
+      color: var(--muted); font-size: 0.72rem;
+      letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .contact-card p, .contact-card a {
+      color: var(--charcoal); font-size: 0.95rem;
+      line-height: 1.6; text-decoration: none; font-weight: 500;
+    }
+    .contact-card a:hover { color: var(--orange); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(to right, var(--orange-dark), var(--orange));
+      padding: 36px 24px; text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700; color: #fff;
+      letter-spacing: 0.15em; margin-bottom: 8px;
+    }
+    footer p { color: rgba(255,255,255,0.75); font-size: 0.82rem; letter-spacing: 0.04em; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 68px 16px; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .address-grid { grid-template-columns: 1fr; gap: 20px; max-width: 100%; }
+      .hero-title { font-size: clamp(4rem, 20vw, 7rem); }
+      #menu-categories { grid-template-columns: repeat(2, 1fr); }
+      .timing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">TARA</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#timing">Timings</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#address">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMobile()">Home</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#timing" onclick="closeMobile()">Timings</a>
+    <a href="#menu" onclick="closeMobile()">Menu</a>
+    <a href="#address" onclick="closeMobile()">Location</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- HOME -->
+  <section id="home">
+    <div style="position:relative; z-index:1; text-align:center;">
+      <p class="hero-ornament">✦ &nbsp; Fine Dining &nbsp; ✦ &nbsp; Amalapuram &nbsp; ✦</p>
+      <h1 class="hero-title">TARA</h1>
+      <p class="hero-subtitle">Experience the finest Indian & Chinese cuisine</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#contact" class="btn-outline">Reserve a Table</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><i class="fas fa-chevron-down"></i></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="section-eyebrow">Our Story</p>
+          <h2 class="section-title">A Passion for Extraordinary Dining</h2>
+          <div class="divider"></div>
+          <p>Tara is Amalapuram's premier AC family restaurant, crafted for those who believe that a meal is more than sustenance — it is an experience. From the warmth of our welcome to the last bite of dessert, every detail is considered.</p>
+          <p>Our kitchen brings together the best of Indian, Chinese, and Tandoori cuisines, served in an atmosphere of quiet elegance. Whether you're celebrating a milestone or simply sharing an evening with family, Tara is your table.</p>
+          <p>We also offer takeaway services, so the Tara experience can be enjoyed from the comfort of your home.</p>
+          <div class="about-badges">
+            <span class="badge">AC Family Restaurant</span>
+            <span class="badge">Takeaway Available</span>
+            <span class="badge">Indian & Chinese</span>
+            <span class="badge">Tandoori Specialities</span>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-big">TARA</div>
+          <div class="about-since">Tara Take Away · Amalapuram</div>
+          <div class="about-tagline">"A place where flavours meet warmth, and every guest feels at home."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMING -->
+  <section id="timing">
+    <div class="section-inner">
+      <p class="section-eyebrow">Opening Hours</p>
+      <h2 class="section-title">When to Visit Us</h2>
+      <div class="divider"></div>
+      <div class="timing-grid">
+        <div class="timing-card">
+          <span class="timing-day">Sunday</span>
+          <span class="timing-hours">12–3 pm &nbsp;·&nbsp; 6–10 pm</span>
+        </div>
+        <div class="timing-card">
+          <span class="timing-day">Monday</span>
+          <span class="timing-hours">12–3 pm &nbsp;·&nbsp; 6–10 pm</span>
+        </div>
+        <div class="timing-card">
+          <span class="timing-day">Tuesday</span>
+          <span class="timing-hours">12–3 pm &nbsp;·&nbsp; 6–10 pm</span>
+        </div>
+        <div class="timing-card">
+          <span class="timing-day">Wednesday</span>
+          <span class="timing-hours">12–3 pm &nbsp;·&nbsp; 6–10 pm</span>
+        </div>
+        <div class="timing-card">
+          <span class="timing-day">Thursday</span>
+          <span class="timing-hours">12–3 pm &nbsp;·&nbsp; 6–10 pm</span>
+        </div>
+        <div class="timing-card">
+          <span class="timing-day">Friday</span>
+          <span class="timing-hours">12–3 pm &nbsp;·&nbsp; 6–10 pm</span>
+        </div>
+        <div class="timing-card">
+          <span class="timing-day">Saturday</span>
+          <span class="timing-hours">12–3 pm &nbsp;·&nbsp; 6–10 pm</span>
+        </div>
+      </div>
+      <div class="timing-note-box">
+        <p>📞 For reservations or to confirm timings, please call us at <strong style="color:var(--orange)">063093 67666</strong>. We look forward to welcoming you!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="section-inner">
+      <p class="section-eyebrow">What We Serve</p>
+      <h2 class="section-title">Our Menu</h2>
+      <div class="divider"></div>
+      <div class="menu-body">
+        <!-- Categories -->
+        <div id="menu-categories"></div>
+        <!-- Items view -->
+        <div id="menu-items">
+          <div class="menu-header-bar">
+            <button class="back-btn" onclick="goBackToCategories()">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <span class="menu-cat-title" id="menu-cat-title"></span>
+          </div>
+          <div class="items-grid" id="items-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADDRESS & DIRECTIONS -->
+  <section id="address">
+    <div class="section-inner">
+      <p class="section-eyebrow">Find Us</p>
+      <h2 class="section-title">Address & Directions</h2>
+      <div class="divider"></div>
+      <div class="address-grid">
+        <div class="address-card">
+          <h3>🍽️ Tara Restaurant</h3>
+          <div class="address-line">
+            <i class="fas fa-map-marker-alt"></i>
+            <p>Kuchiminchi Agraharam Rd, K M Agraharam,<br>Amalapuram, Andhra Pradesh 533201</p>
+          </div>
+          <div class="address-line">
+            <i class="fas fa-phone"></i>
+            <p><a href="tel:06309367666">063093 67666</a></p>
+          </div>
+          <div class="address-line">
+            <i class="fas fa-clock"></i>
+            <p>Lunch: 12 pm – 3 pm<br>Dinner: 6 pm – 10 pm<br>Open all days</p>
+          </div>
+          <a href="https://www.google.com/maps?svid=CAwSHRIbCgNwdnESFENnMHZaeTh4TVc0ek9ERmphbmg2GAo&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXsqoZcB7zc6McSlcmpNI6LB&daddr=Kuchiminchi+Agraharam+Rd,+K+M+Agraharam,+Amalapuram,+Andhra+Pradesh+533201" target="_blank" class="directions-btn" style="margin-top:24px;">
+            <i class="fas fa-directions"></i> Get Directions on Google Maps
+          </a>
+        </div>
+        <div class="address-card" style="background:linear-gradient(135deg,var(--orange-dark),var(--orange)); color:#fff; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:16px;">
+          <i class="fas fa-map-marked-alt" style="font-size:3rem; color:rgba(255,255,255,0.9);"></i>
+          <p style="color:rgba(255,255,255,0.9); font-size:1rem; line-height:1.6;">Click below to open Google Maps and get turn-by-turn directions to Tara Restaurant.</p>
+          <a href="https://www.google.com/maps?svid=CAwSHRIbCgNwdnESFENnMHZaeTh4TVc0ek9ERmphbmg2GAo&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXsqoZcB7zc6McSlcmpNI6LB&daddr=Kuchiminchi+Agraharam+Rd,+K+M+Agraharam,+Amalapuram,+Andhra+Pradesh+533201" target="_blank" style="background:#fff; color:var(--orange); padding:12px 28px; border-radius:25px; text-decoration:none; font-weight:600; font-size:0.88rem; letter-spacing:0.06em; box-shadow:0 4px 12px rgba(0,0,0,0.15); transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <i class="fas fa-directions"></i> &nbsp;Open in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-eyebrow">Get in Touch</p>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="divider"></div>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <i class="fas fa-phone"></i>
+          <h4>Phone</h4>
+          <a href="tel:06309367666">063093 67666</a>
+        </div>
+        <div class="contact-card">
+          <i class="fas fa-map-marker-alt"></i>
+          <h4>Address</h4>
+          <p>K M Agraharam, Amalapuram<br>Andhra Pradesh 533201</p>
+        </div>
+        <div class="contact-card">
+          <i class="fas fa-clock"></i>
+          <h4>Hours</h4>
+          <p>Lunch: 12–3 pm<br>Dinner: 6–10 pm</p>
+        </div>
+        <div class="contact-card">
+          <i class="fas fa-utensils"></i>
+          <h4>Reservations</h4>
+          <p>Call us to reserve<br>your table today</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">TARA</div>
+    <p>Tara Take Away · AC Family Restaurant · Amalapuram, Andhra Pradesh</p>
+    <p style="margin-top:6px;">© 2026 Tara Restaurant. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Nav hamburger
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+    function closeMobile() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+
+    // ── MENU DATA ──
+    const menuItems = [
+      {"category":"Soups - Non Vegetarian","name":"Lung Fung","price":130},
+      {"category":"Soups - Non Vegetarian","name":"Cantonese Soups","price":130},
+      {"category":"Soups - Non Vegetarian","name":"Sweet Corn Chicken Soup","price":130},
+      {"category":"Soups - Non Vegetarian","name":"Hot and Sour Soup","price":130},
+      {"category":"Soups - Non Vegetarian","name":"Tomyam Soup","price":130},
+      {"category":"Soups - Non Vegetarian","name":"Chicken Noodles Soup","price":130},
+      {"category":"Soups - Non Vegetarian","name":"Chicken Mushroom Soup","price":130},
+      {"category":"Soups - Non Vegetarian","name":"Chicken Manchow Soup","price":130},
+      {"category":"Soups - Vegetarian","name":"Lemon Coriander Soup","price":120},
+      {"category":"Soups - Vegetarian","name":"Vegetable Sweet Corn Soup","price":120},
+      {"category":"Soups - Vegetarian","name":"Hot & Sour Soup","price":120},
+      {"category":"Soups - Vegetarian","name":"Vegetable Mushroom Soup","price":120},
+      {"category":"Soups - Vegetarian","name":"Vegetable Silver Soup","price":120},
+      {"category":"Soups - Vegetarian","name":"Noodle Soup","price":120},
+      {"category":"Soups - Vegetarian","name":"Cantonese Soup","price":120},
+      {"category":"Soups - Vegetarian","name":"Plain Sweet Corn Soup","price":120},
+      {"category":"Soups - Vegetarian","name":"Veg. Machow Soup","price":120},
+      {"category":"Soups - Vegetarian","name":"Tomato Soup","price":120},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Hong Kong Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Chicken Majestic","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Chicken 65","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Chicken Manchurian","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Pepper Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Pepper Bloss Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Crispy Chicken in Szechuan Sauce","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Chilly Chicken Dry","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Sliced Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Spicy Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Onion Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Chicken Drumstick (F)/(S)","price":"320/180"},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Chilly Wings","price":350},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Szechuan Chicken Dry","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Yoga Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Capsicum Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Bond Garlic with Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Pepper Garlic Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Chicken 555","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Garlic Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Lemon Chicken","price":320},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Chicken Lollypop (F)/(S)","price":"320/180"},
+      {"category":"Tid Bits (Non-Veg) - Chicken","name":"Kaju Chicken Dry","price":350},
+      {"category":"Prawns","name":"Loose Prawns","price":400},
+      {"category":"Prawns","name":"Fried Prawns","price":400},
+      {"category":"Prawns","name":"Prawn Manchurian","price":400},
+      {"category":"Prawns","name":"Chilly Prawns","price":400},
+      {"category":"Prawns","name":"Prawn Golden Fried","price":400},
+      {"category":"Prawns","name":"Pepper Prawns","price":400},
+      {"category":"Prawns","name":"Onion Prawns","price":400},
+      {"category":"Prawns","name":"Capsicum Prawns","price":400},
+      {"category":"Prawns","name":"Hong Kong Prawns","price":400},
+      {"category":"Prawns","name":"Szechuan Prawns","price":400},
+      {"category":"Tid Bits (Veg & Others)","name":"Baby Corn Manchuria","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Chilly Baby Corn","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"HongKong Paneer","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Gold Fried Baby Corn","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Vegetable Shangai Rolls","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Paneer 65","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Alu 65 / Gobi 65","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Paneer Majestic","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Paneer Baby Corn Chef Style","price":300},
+      {"category":"Tid Bits (Veg & Others)","name":"Vegetable Manchuria","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Fried Capsicum","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Gobi Manchuria","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Vegetable Bullets","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Chilly Paneer / Paneer Manchuria","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Chilly Mushrooms / Manchuria","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Pepper Paneer","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Pepper Mushroom","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Veg. Bhutani / Crisped Vegetable","price":280},
+      {"category":"Tid Bits (Veg & Others)","name":"Roasted Papad","price":30},
+      {"category":"Tid Bits (Veg & Others)","name":"Masala Papad","price":40},
+      {"category":"Fish","name":"Chilly Fish Dry","price":350},
+      {"category":"Fish","name":"Fish Manchuria","price":350},
+      {"category":"Fish","name":"Finger Fish","price":350},
+      {"category":"Fish","name":"Pepper Fish","price":350},
+      {"category":"Fish","name":"Apollo Fish","price":350},
+      {"category":"Fish","name":"Hongkong Fish","price":350},
+      {"category":"Fish","name":"Szechuan Fish","price":350},
+      {"category":"Fish","name":"Tawa Fish","price":350},
+      {"category":"Spring Rolls","name":"Mixed Spring Rolls","price":300},
+      {"category":"Spring Rolls","name":"Chicken Spring Rolls","price":260},
+      {"category":"Spring Rolls","name":"Egg Spring Roll","price":220},
+      {"category":"Spring Rolls","name":"Vegetable Spring Rolls","price":220},
+      {"category":"Tandoori","name":"Tandoori Chicken (L)","price":500},
+      {"category":"Tandoori","name":"Tandoori Chicken (S)","price":300},
+      {"category":"Tandoori","name":"Tandoori Platter","price":1200},
+      {"category":"Tandoori","name":"Tandoori Garlic Kabab","price":340},
+      {"category":"Tandoori","name":"Chicken Tikka","price":340},
+      {"category":"Tandoori","name":"Tangdi Kabab","price":340},
+      {"category":"Tandoori","name":"Ginger Kabab Chicken","price":340},
+      {"category":"Tandoori","name":"Chicken Malai Tikka","price":340},
+      {"category":"Tandoori","name":"Kalmi Kabab","price":340},
+      {"category":"Tandoori","name":"Reshmi Kabab","price":340},
+      {"category":"Tandoori","name":"Tandoori Prawns","price":450},
+      {"category":"Tandoori","name":"Chicken Chilly Kabab","price":340},
+      {"category":"Tandoori","name":"Panner Tikka","price":320},
+      {"category":"Tandoori","name":"Tandoori Wings","price":320},
+      {"category":"Tandoori","name":"Tangidi Kabab & Kalmi Kabab (S)","price":180},
+      {"category":"Chinese (Main Course)","name":"Chilly Chicken Wet","price":300},
+      {"category":"Chinese (Main Course)","name":"Hot Garlic Chicken","price":300},
+      {"category":"Chinese (Main Course)","name":"Sweet & Sour Chicken","price":300},
+      {"category":"Chinese (Main Course)","name":"Ginger Chicken (Dry)","price":300},
+      {"category":"Chinese (Main Course)","name":"Chicken Chow Chow","price":300},
+      {"category":"Chinese (Main Course)","name":"Lemon Chicken (Dry)","price":300},
+      {"category":"Chinese (Main Course)","name":"Hong Kong Chicken Wet","price":300},
+      {"category":"Chinese (Main Course)","name":"Chicken in Szechuan Sauce","price":300},
+      {"category":"Chinese (Main Course)","name":"Hot Garlic Prawns","price":400},
+      {"category":"Chinese (Main Course)","name":"Ginger Prawns (Dry)","price":400},
+      {"category":"Chinese (Main Course)","name":"Hot & Sour Prawns","price":400},
+      {"category":"Chinese (Main Course)","name":"Chilly Prawns Wet","price":400},
+      {"category":"Chinese (Main Course)","name":"Prawns Manchuria","price":400},
+      {"category":"Chinese (Main Course)","name":"Szechuan Prawns (Wet)","price":400},
+      {"category":"Chinese (Main Course)","name":"Ginger Fish","price":400},
+      {"category":"Chinese (Main Course)","name":"Hot Garlic Fish","price":400},
+      {"category":"Chinese (Main Course)","name":"Sweet & Sour Fish","price":350},
+      {"category":"Chinese (Main Course)","name":"Chilly Fish Wet","price":350},
+      {"category":"Chinese (Main Course)","name":"Szechuan Fish Wet","price":350},
+      {"category":"Chinese (Main Course)","name":"Vegetable Chow Chow","price":200},
+      {"category":"Chinese (Main Course)","name":"Hot Garlic Vegetables","price":240},
+      {"category":"Chinese (Main Course)","name":"Szechuan Vegetables","price":240},
+      {"category":"Chinese (Main Course)","name":"Vegetable Manchuria Wet/Gobi","price":260},
+      {"category":"Chinese (Main Course)","name":"Chilly/Paneer Manchuria Wet","price":260},
+      {"category":"Chinese (Main Course)","name":"Chilly Mushroom Manchuria Wet","price":260},
+      {"category":"Chinese (Main Course)","name":"Szechuan Paneer (Dry)","price":280},
+      {"category":"Chopseys & Noodles","name":"Mixed Soft Noodles","price":350},
+      {"category":"Chopseys & Noodles","name":"Prawns Soft Noodles","price":330},
+      {"category":"Chopseys & Noodles","name":"Chicken Garlic Noodles","price":280},
+      {"category":"Chopseys & Noodles","name":"Chilly Noodles (Veg)","price":240},
+      {"category":"Chopseys & Noodles","name":"Garlic Noodles (Veg)","price":240},
+      {"category":"Chopseys & Noodles","name":"Rice Noodles Veg/Chicken","price":"200/240"},
+      {"category":"Chopseys & Noodles","name":"Chopsey Veg/Chinese","price":"180/220/240"},
+      {"category":"Chopseys & Noodles","name":"Soft Noodles Veg/Egg/Chicken","price":"200/220/240"},
+      {"category":"Chopseys & Noodles","name":"American Chopsey Veg/Chicken","price":"200/240"},
+      {"category":"Chopseys & Noodles","name":"Singapore Noodles Veg/Egg/Chicken","price":"180/200/240"},
+      {"category":"Fried Rice","name":"Mixed Fried Rice","price":400},
+      {"category":"Fried Rice","name":"Chicken Fried Rice","price":300},
+      {"category":"Fried Rice","name":"Sp. Chicken Fried Rice","price":320},
+      {"category":"Fried Rice","name":"Prawns Fried Rice","price":340},
+      {"category":"Fried Rice","name":"Egg Fried Rice","price":280},
+      {"category":"Fried Rice","name":"Vegetable Fried Rice","price":250},
+      {"category":"Fried Rice","name":"Sp. Veg. Fried Rice","price":300},
+      {"category":"Fried Rice","name":"Jeera Fried Rice","price":220},
+      {"category":"Fried Rice","name":"Chilly Coriander Rice Veg/Egg/Chicken","price":"220/240/290"},
+      {"category":"Fried Rice","name":"Sevenzu Fried Rice","price":260},
+      {"category":"Fried Rice","name":"Kaju Panner Fried Rice","price":380},
+      {"category":"Fried Rice","name":"Chicken Fry Piece Fried Rice","price":350},
+      {"category":"Fried Rice","name":"Paneer Fried Rice","price":320},
+      {"category":"Fried Rice","name":"Kaju Fried Rice","price":320},
+      {"category":"Fried Rice","name":"Mushroom Fried Rice","price":300},
+      {"category":"Szechuan Fried Rice / Noodles","name":"Mixed Szechuan Fried / Noodles","price":340},
+      {"category":"Szechuan Fried Rice / Noodles","name":"Chicken Szechuan / Noodles","price":280},
+      {"category":"Szechuan Fried Rice / Noodles","name":"Prawns Szechuan Fried Rice / Noodles","price":320},
+      {"category":"Szechuan Fried Rice / Noodles","name":"Veg. Szechuan Fried Rice / Noodles","price":240},
+      {"category":"Indian (Main Course) - Mutton","name":"Methi Mutton","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Achar Gost","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Mutton Moghlai","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Mutton Pasanda","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Mutton Rogan Josh","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Mutton Masala / Curry","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Mutton Dopyaza","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Mutton Kali Mirchi (Dry)","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Mutton Saagwala","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Kadai Mutton","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Kheema Masala","price":480},
+      {"category":"Indian (Main Course) - Mutton","name":"Egg Curry / Masala","price":200},
+      {"category":"Indian (Main Course) - Mutton","name":"Mutton Vindola","price":400},
+      {"category":"Indian (Main Course) - Mutton","name":"Methi Marchi Punjabi","price":400},
+      {"category":"Indian (Main Course) - Chicken","name":"Andhra Chicken (Bone)","price":300},
+      {"category":"Indian (Main Course) - Chicken","name":"Chicken Kolhapuri","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Chicken Chatpat","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Butter Chicken","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Dum ka Murg","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Punjabi Chicken","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Kadai Chicken","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Chicken Afghani / Moghlai","price":340},
+      {"category":"Indian (Main Course) - Chicken","name":"Chicken Tikka Masala","price":340},
+      {"category":"Indian (Main Course) - Chicken","name":"Chicken Shahi Kurma","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Chicken Dopyaza","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Chicken Masala/curry","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Methi Chicken","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Kandari Chicken","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Chicken Sagwala","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Tawa Chicken","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Murg Rora","price":320},
+      {"category":"Indian (Main Course) - Chicken","name":"Liver Fry","price":150},
+      {"category":"Indian (Main Course) - Chicken","name":"Layer Fry","price":180},
+      {"category":"Indian (Main Course) - Chicken","name":"Kaju Chicken Curry","price":350},
+      {"category":"Vegetarian Dishes","name":"Kaju Mushroom","price":320},
+      {"category":"Vegetarian Dishes","name":"Panner Butter Masala","price":280},
+      {"category":"Vegetarian Dishes","name":"Methi Panner / Methi Chaman","price":280},
+      {"category":"Vegetarian Dishes","name":"Kadai Vegetable","price":280},
+      {"category":"Vegetarian Dishes","name":"Capsicum Masala","price":280},
+      {"category":"Vegetarian Dishes","name":"Khaju Masala","price":300},
+      {"category":"Vegetarian Dishes","name":"Mutter Panner / Kadai Panner","price":300},
+      {"category":"Vegetarian Dishes","name":"Panner Shahi Kurma","price":280},
+      {"category":"Vegetarian Dishes","name":"Palak Panner","price":280},
+      {"category":"Vegetarian Dishes","name":"Vegetable Dopyaza","price":280},
+      {"category":"Vegetarian Dishes","name":"Mixed Vegetable Curry","price":280},
+      {"category":"Vegetarian Dishes","name":"Green Peas Masala","price":280},
+      {"category":"Vegetarian Dishes","name":"Baby Corn Masala","price":280},
+      {"category":"Vegetarian Dishes","name":"Mushroom Masala","price":280},
+      {"category":"Vegetarian Dishes","name":"Panner Capsicum","price":280},
+      {"category":"Vegetarian Dishes","name":"Kaju Tamoto","price":300},
+      {"category":"Vegetarian Dishes","name":"Kaju Panner","price":330},
+      {"category":"Vegetarian Dishes","name":"Vegetable Chatpat","price":260},
+      {"category":"Vegetarian Dishes","name":"Plain Palak","price":250},
+      {"category":"Vegetarian Dishes","name":"Vegetable Khandari","price":280},
+      {"category":"Vegetarian Dishes","name":"Sp. Gujarathi Kofta","price":300},
+      {"category":"Vegetarian Dishes","name":"Malai Kofta Veg.","price":300},
+      {"category":"Vegetarian Dishes","name":"Panner Pasanda / Panner Chatpat","price":280},
+      {"category":"Vegetarian Dishes","name":"Veg Kolhapuri","price":280},
+      {"category":"Vegetarian Dishes","name":"Veg Jaipuri","price":280},
+      {"category":"Vegetarian Dishes","name":"Capsicum Panner Mushroom Bujji","price":280},
+      {"category":"Raitas & Salads","name":"Mixed Raita","price":30},
+      {"category":"Raitas & Salads","name":"Bundi Raita","price":40},
+      {"category":"Raitas & Salads","name":"Alu Raita","price":40},
+      {"category":"Raitas & Salads","name":"Pineapple Raita","price":50},
+      {"category":"Raitas & Salads","name":"Curds","price":30},
+      {"category":"Raitas & Salads","name":"Green Salad","price":40},
+      {"category":"Nans & Roties","name":"Kheema Nan","price":150},
+      {"category":"Nans & Roties","name":"Butter Nan","price":50},
+      {"category":"Nans & Roties","name":"Plain Nan","price":40},
+      {"category":"Nans & Roties","name":"Rumali Roti","price":50},
+      {"category":"Nans & Roties","name":"Butter Roti","price":50},
+      {"category":"Nans & Roties","name":"Roti","price":40},
+      {"category":"Nans & Roties","name":"Phulka","price":15},
+      {"category":"Nans & Roties","name":"Onion Kulcha","price":60},
+      {"category":"Nans & Roties","name":"Masala Kulcha","price":60},
+      {"category":"Nans & Roties","name":"Plain Kulcha","price":50},
+      {"category":"Nans & Roties","name":"Methi Paratha","price":60},
+      {"category":"Nans & Roties","name":"Vegetable Stuffed Paratha","price":60},
+      {"category":"Nans & Roties","name":"Alu Paratha","price":60},
+      {"category":"Nans & Roties","name":"Pudina Paratha","price":60},
+      {"category":"Nans & Roties","name":"Butter Paratha","price":60},
+      {"category":"Nans & Roties","name":"Paratha / Palak Roti","price":60},
+      {"category":"Veg Biryanis","name":"Paneer Biryani","price":320},
+      {"category":"Veg Biryanis","name":"Mushroom Biryani","price":320},
+      {"category":"Veg Biryanis","name":"Veg. Biryani","price":280},
+      {"category":"Veg Biryanis","name":"Peas Pullao","price":220},
+      {"category":"Veg Biryanis","name":"Kaju Biryani","price":320},
+      {"category":"Veg Biryanis","name":"Fruit Curd Rice","price":130},
+      {"category":"Veg Biryanis","name":"Curd Rice","price":100},
+      {"category":"Veg Biryanis","name":"Plain Rice","price":40},
+      {"category":"Desserts","name":"Vanilla / Straw Berry","price":70},
+      {"category":"Desserts","name":"Chocolate / Mango","price":80},
+      {"category":"Desserts","name":"Butter Scotch/Pista/Tuty Fruity","price":80},
+      {"category":"Desserts","name":"Fruit Salad (Plain)","price":80},
+      {"category":"Desserts","name":"Chocolate Sundae","price":100},
+      {"category":"Desserts","name":"Honey Moon Special","price":120},
+      {"category":"Desserts","name":"Lover's Delight","price":120},
+      {"category":"Desserts","name":"Tripple Sundae","price":120},
+      {"category":"Desserts","name":"Double Sundae","price":90},
+      {"category":"Desserts","name":"Single Sundae","price":60},
+      {"category":"Desserts","name":"Fruit Salad with Ice Cream","price":100},
+      {"category":"Desserts","name":"Vanilla with Hot Chocolate Sauce","price":110},
+      {"category":"Milk Shakes","name":"Chocolate / Mango","price":100},
+      {"category":"Milk Shakes","name":"Vanilla / Straw Berry","price":100},
+      {"category":"Milk Shakes","name":"Pista / Butter Scotch","price":100},
+      {"category":"Milk Shakes","name":"Black Current","price":120},
+      {"category":"Milk Shakes","name":"Pineapple","price":100},
+      {"category":"Milk Shakes","name":"Lassi","price":80},
+      {"category":"Milk Shakes","name":"Spl. Thick Milk Shakes","price":"130/150"},
+      {"category":"Juices (Seasonal)","name":"Fresh Fruit Juices","price":80},
+      {"category":"Juices (Seasonal)","name":"Pineapple Juice","price":70},
+      {"category":"Juices (Seasonal)","name":"Orange Juice","price":70},
+      {"category":"Juices (Seasonal)","name":"Mango Juice","price":70},
+      {"category":"Juices (Seasonal)","name":"Grape","price":80},
+      {"category":"Juices (Seasonal)","name":"Pomegranate","price":80},
+      {"category":"Tara Special Items","name":"Tara Special","price":550},
+      {"category":"Tara Special Items","name":"Tandoori Fish","price":450},
+      {"category":"Tara Special Items","name":"Tandoori Mutton (One day before order)","price":1000},
+      {"category":"Tara Special Items","name":"Mamsam Miryalu Fry","price":450},
+      {"category":"Tara Special Items","name":"Royyala Vepudu","price":420},
+      {"category":"Tara Special Items","name":"Royyala Iguru","price":420},
+      {"category":"Tara Special Items","name":"Chepa Pulusu","price":350},
+      {"category":"Tara Special Items","name":"Chepa Vepudu","price":350},
+      {"category":"Tara Special Items","name":"Crab Fry","price":300},
+      {"category":"Tara Special Items","name":"Pandugappa Fish Fry & Curry","price":400},
+      {"category":"Hyderabadi Biryani & Rice","name":"Chicken Fry Biryani","price":320},
+      {"category":"Hyderabadi Biryani & Rice","name":"Hyderabad Dum Biryani","price":320},
+      {"category":"Hyderabadi Biryani & Rice","name":"Mogalai Biryani / Chicken / Mutton","price":"350/520"},
+      {"category":"Hyderabadi Biryani & Rice","name":"Mutton Biryani","price":470},
+      {"category":"Hyderabadi Biryani & Rice","name":"Mixed Biryani","price":500},
+      {"category":"Hyderabadi Biryani & Rice","name":"Chicken Tikka Biryani","price":400},
+      {"category":"Hyderabadi Biryani & Rice","name":"Special Chicken Biryani","price":400},
+      {"category":"Hyderabadi Biryani & Rice","name":"Kheema Biryani","price":490},
+      {"category":"Hyderabadi Biryani & Rice","name":"Kheema Prawns Biryani","price":490},
+      {"category":"Hyderabadi Biryani & Rice","name":"Egg Moghlai Biryani","price":250},
+      {"category":"Hyderabadi Biryani & Rice","name":"Fish/Prawn Biryani","price":440},
+      {"category":"Hyderabadi Biryani & Rice","name":"Prawns Fried Biryani","price":400},
+      {"category":"Hyderabadi Biryani & Rice","name":"Layer Moghlai Biryani","price":320},
+      {"category":"Hyderabadi Biryani & Rice","name":"Chicken Fry","price":300},
+      {"category":"Hyderabadi Biryani & Rice","name":"Layer Biryani (F)/(S)","price":"300/180"},
+      {"category":"Layer Biryani Family","name":"Chicken Fry Biryani (Family Pack)","price":450},
+      {"category":"Layer Biryani Family","name":"Chicken Hyd Dum Biryani (Family Pack)","price":450},
+      {"category":"Layer Biryani Family","name":"Chicken Mogalai (Family Pack)","price":500},
+      {"category":"Layer Biryani Family","name":"Mixed Biryani (Family Pack)","price":650},
+      {"category":"Layer Biryani Family","name":"Veg Biryani (Family Pack)","price":400},
+      {"category":"Layer Biryani Family","name":"Veg Fried Rice (Family Pack)","price":350},
+      {"category":"Layer Biryani Family","name":"Layer Biryani (Family Pack)","price":400},
+      {"category":"Layer Biryani Family","name":"Special Biryani (Family Pack)","price":500},
+      {"category":"Bulk / Special Offers","name":"5+5kg Dum Chicken Biryani (Serves 25-35 people)","price":7500},
+      {"category":"Bulk / Special Offers","name":"5+5kg Dum Mutton Biryani (Serves 25-35 people)","price":10000},
+      {"category":"Bulk / Special Offers","name":"5kg Dum Veg. Biryani","price":5000}
+    ];
+
+    const categoryIcons = {
+      "Soups - Non Vegetarian":"🥣","Soups - Vegetarian":"🥣",
+      "Tid Bits (Non-Veg) - Chicken":"🍗","Prawns":"🍤",
+      "Tid Bits (Veg & Others)":"🥗","Fish":"🐟","Spring Rolls":"🥟",
+      "Tandoori":"🔥","Chinese (Main Course)":"🍜","Chopseys & Noodles":"🍝",
+      "Fried Rice":"🍚","Szechuan Fried Rice / Noodles":"🌶️",
+      "Indian (Main Course) - Mutton":"🍲","Indian (Main Course) - Chicken":"🍲",
+      "Vegetarian Dishes":"🥘","Raitas & Salads":"🥗","Nans & Roties":"🫓",
+      "Veg Biryanis":"🍲","Desserts":"🍦","Milk Shakes":"🥤",
+      "Juices (Seasonal)":"🍹","Tara Special Items":"⭐",
+      "Hyderabadi Biryani & Rice":"🍲","Layer Biryani Family":"🍗",
+      "Bulk / Special Offers":"🎉"
+    };
+
+    const categories = [...new Set(menuItems.map(i => i.category))];
+    let savedScrollY = 0;
+
+    function buildCategories() {
+      const container = document.getElementById('menu-categories');
+      container.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'cat-card';
+        btn.innerHTML = `<span class="cat-icon">${categoryIcons[cat] || '🍽️'}</span><span class="cat-name">${cat}</span>`;
+        btn.addEventListener('click', () => showCategory(cat));
+        container.appendChild(btn);
+      });
+    }
+
+    function showCategory(cat) {
+      savedScrollY = window.scrollY;
+      document.getElementById('menu-categories').style.display = 'none';
+      const itemsSection = document.getElementById('menu-items');
+      itemsSection.style.display = 'block';
+      itemsSection.classList.add('active');
+      document.getElementById('menu-cat-title').textContent = cat;
+      const grid = document.getElementById('items-grid');
+      grid.innerHTML = '';
+      menuItems.filter(i => i.category === cat).forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `<span class="item-row-name">${item.name.trim()}</span><span class="item-row-price">₹${item.price}</span>`;
+        grid.appendChild(row);
+      });
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function goBackToCategories() {
+      document.getElementById('menu-items').style.display = 'none';
+      document.getElementById('menu-items').classList.remove('active');
+      document.getElementById('menu-categories').style.display = 'grid';
+      window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+    }
+
+    buildCategories();
+  </script>
+</body>
+</html>
